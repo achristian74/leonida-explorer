@@ -10,7 +10,7 @@
 <p><strong>Confirmed complete:</strong> Ocean Beach · Another Life · Company Cars · Lawyer Up · Pool Day (recap step). <strong>Next discussed:</strong> Party Hard — completion still unconfirmed. Your separate Chapter 3 core audit remains 60/61 provisional; the Y Hotel driveway cars were intentionally skipped.</p>
 </header>
 <main>
-<section class="panel intro"><h2>How to use this tracker</h2><p>Tick only what you personally completed or collected. <strong>Story and side mission checkmarks share your existing Leonida mission progress</strong> in this browser. Chapter 4 pickup, deadline, and category-review checkmarks save separately without clearing any map pins, other missions, notes or older data.</p>
+<section class="panel intro"><h2>How to use this tracker</h2><p><strong>Continuing side quests confirmed:</strong> Randy’s Wish List · Steal the Coquette D10 · Dale Mamba · Mansion Thrax · Delivery Day · The Audacity. <strong>Individual rewards:</strong> unconfirmed unless separately checked.</p><p>Tick only what you personally completed or collected. <strong>Story and side mission checkmarks share your existing Leonida mission progress</strong> in this browser. Chapter 4 pickup, deadline, and category-review checkmarks save separately without clearing any map pins, other missions, notes or older data.</p>
 <p><strong>Scope:</strong> 25 major story missions + 9 additional recap/story steps, Chapter 4 side quests and continuing questlines, researched chapter-specific collectibles and missables, plus the wider collectible categories. This does <em>not</em> claim every free-roam pin has been individually verified; use the full map for those locations. Guide reports can disagree about deadlines or pickup availability.</p>
 <div class="grid" id="metrics" aria-live="polite"></div>
 <div class="toolbar"><input id="search" type="search" aria-label="Search Chapter 4 checklist" placeholder="Search mission, collectible, warning...">
@@ -49,6 +49,16 @@ try {
   localStorage.setItem(chapter4ChatSyncFlag,'done');
  }
 } catch(err) { /* Browser storage might be unavailable; manual controls remain usable. */ }
+// One-time additive sync for six confirmed continuing side quests; no rewards auto-marked.
+var sideQuestChatFlag="leonida-ps5-sidequest-sync-2026-12-10-v1";
+try {
+ if(localStorage.getItem(sideQuestChatFlag)!=='done') {
+  var allowedSideQuestIds=new Set(payload.sections.reduce(function(a,s){return a.concat(s.items.filter(function(i){return i.shared;}).map(function(i){return i.id;}));},[]));
+  ["m-22-randy-s-wish-list","m-22-steal-the-coquette-d10","m-22-dale-mamba","m-22-mansion-thrax","m-22-delivery-day","m-25-the-audacity"].forEach(function(id){if(allowedSideQuestIds.has(id))missionState[id]=true;});
+  localStorage.setItem(missionKey,JSON.stringify(missionState));
+  localStorage.setItem(sideQuestChatFlag,'done');
+ }
+} catch(err) { /* Preserve existing progress when browser storage is unavailable. */ }
 var root=document.getElementById('sections'),metrics=document.getElementById('metrics'),status=document.getElementById('status'),search=document.getElementById('search'),openSections={};
 var all=payload.sections.reduce(function(acc,x){return acc.concat(x.items);},[]);
 function stateFor(i){return i.shared?missionState:chapterState;}
