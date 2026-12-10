@@ -7,7 +7,7 @@
 <body>
 <header><nav><a href="index.html">🗺️ Full map</a><a href="missions.html">☑️ All missions</a><a href="gunsenburner.html">🔍 Collection guide</a></nav>
 <h1>CHAPTER 4 // VICE CITY, BABY</h1><p>PS5 completionist dashboard · researched December 10, 2026 · mission names include story spoilers, not ending outcomes.</p>
-<p><strong>Current checkpoint:</strong> Party Hard walkthrough requested; completion is not yet confirmed. Your separate Chapter 3 pre-heist core audit remains 60/61, with optional Y Hotel driveway cars intentionally skipped.</p>
+<p><strong>Confirmed complete:</strong> Ocean Beach · Another Life · Company Cars · Lawyer Up. <strong>Next discussed:</strong> Party Hard — completion still unconfirmed. Your separate Chapter 3 core audit remains 60/61 provisional; the Y Hotel driveway cars were intentionally skipped.</p>
 </header>
 <main>
 <section class="panel intro"><h2>How to use this tracker</h2><p>Tick only what you personally completed or collected. <strong>Story and side mission checkmarks share your existing Leonida mission progress</strong> in this browser. Chapter 4 pickup, deadline, and category-review checkmarks save separately without clearing any map pins, other missions, notes or older data.</p>
@@ -29,6 +29,16 @@ var missionKey='leonida-missions-v1', chapterKey='leonida-chapter4-v1';
 var missionState={},chapterState={};
 try{var old=JSON.parse(localStorage.getItem(missionKey)||'{}');if(old&&typeof old==='object'&&!Array.isArray(old))missionState=old;}catch(err){}
 try{var val=JSON.parse(localStorage.getItem(chapterKey)||'{}');if(val&&typeof val==='object'&&!Array.isArray(val))chapterState=val;}catch(err){}
+// One-time confirmed Chapter 4 story progress from PS5 conversation, Dec 10, 2026.
+// Add only explicitly confirmed missions; never clear unrelated or optional items.
+var chapter4StorySyncFlag='leonida-ch4-story-four-2026-12-10-v1';
+try {
+ if(localStorage.getItem(chapter4StorySyncFlag)!=='done') {
+  ["m-4-ocean-beach","m-4-another-life","m-4-company-cars","m-4-lawyer-up"].forEach(function(id){ missionState[id]=true; });
+  localStorage.setItem(missionKey,JSON.stringify(missionState));
+  localStorage.setItem(chapter4StorySyncFlag,'done');
+ }
+} catch(err) { /* When browser storage is unavailable, manual checkboxes remain usable. */ }
 var root=document.getElementById('sections'),metrics=document.getElementById('metrics'),status=document.getElementById('status'),search=document.getElementById('search'),openSections={};
 var all=payload.sections.reduce(function(acc,x){return acc.concat(x.items);},[]);
 function stateFor(i){return i.shared?missionState:chapterState;}
